@@ -10,7 +10,7 @@ Most AI video workflows generate disconnected montage clips, teleporting charact
 |---|---|---|
 | ![Opening](examples/thoughtx_ep01_s1/frame_s1_opening.png) | ![Close-Up](examples/thoughtx_ep01_s1/frame_s5_closeup.png) | ![Title](examples/thoughtx_ep01_s1/frame_title_card.png) |
 
-*Real verified demo inside [`examples/thoughtx_ep01_s1/`](examples/thoughtx_ep01_s1/): 12 continuous shots, 100% locked room/logo/wardrobe/faces, zero cut-off dialogue, smooth `0.30s` dissolves, and `-16 LUFS` broadcast loudness.*
+*Real verified demo inside [`examples/thoughtx_ep01_s1/`](examples/thoughtx_ep01_s1/): 12 continuous shots, 100% locked room/logo/wardrobe/faces, zero cut-off dialogue, smooth `0.30s` dissolves, and `-16 LUFS` broadcast loudness — **[watch `scene1_master.mp4`](examples/thoughtx_ep01_s1/scene1_master.mp4)**.*
 
 ---
 
