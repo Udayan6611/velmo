@@ -21,14 +21,14 @@ Use this skill whenever the user wants a **real, continuous narrative video scen
    - **Speaker-Only Lock:** When a character speaks alone, pass **only that speaker's close-up frame** (never the other character's close-up!) and explicitly state: `ONLY <NAME> is visible on screen from frame one to the end.` This prevents wrong-speaker voice crossovers.
 5. **Score Retention & Prevent Cut-Off Dialogue (`<= 8s` Shot Rule):**
    - Run `python scripts/virality_finder.py` on the approved script to check hook strength, pacing, friction, clarity, and ending pull (fix any weak beats before spending video credits).
-   - Run `python scripts/split_dialogue.py` on the approved script. Any line longer than ~16 words MUST be split across two consecutive clips before generation.
+   - Run `python scripts/split_dialogue.py --json scene.json` on the approved script. Any line longer than ~16 words MUST be split across two consecutive clips before generation.
    - Put **exact word-for-word dialogue inside quotes** in the prompt for native lip-sync.
    - Always specify mood explicitly (`serious, tired, worried expression, NO smiling`) so models do not drift into polite smiles.
    - Always end prompts with: `no background music, no subtitles`.
 6. **Mandatory Visual QC Before Claiming Done:**
-   - After every clip, run `python scripts/extract_handoff.py <clip.mp4> --out qc/<shot>` and **inspect the extracted PNGs** for: logo spelling, face/wardrobe match, speaker identity, unwanted borders, and expression.
+   - After every clip, run `python scripts/extract_handoff.py <clip.mp4> --out qc/<shot> --sheet` and **inspect the extracted `contact_sheet.png`** (plus `end.png`) for: logo spelling, face/wardrobe match, speaker identity, unwanted borders, and expression.
 7. **Smooth Broadcast Assembly:**
-   - Run `python scripts/assemble_scene.py` to normalize to `1280x720@24fps`, crop thin rounded borders where present, join shots with `0.30s` `xfade=fade` + `acrossfade`, fade in an understated Skia title card on the final shot, and normalize audio to **`-16 LUFS`**.
+   - Run `python scripts/assemble_scene.py shots/ --auto-crop-border` (or `--manifest scene.json`) to auto-probe mixed clip durations without `ffprobe`, normalize to `1280x720@24fps`, trim detected thin dark/rounded borders, join shots with `0.30s` `xfade=fade` + `acrossfade`, fade in an understated Skia title card on the final shot, and normalize audio to **`-16 LUFS`**.
    - Visually inspect at least 2 final frames from the assembled master before handing it over.
 
 ## Prerequisites & Backend Selection

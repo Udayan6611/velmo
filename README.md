@@ -92,7 +92,7 @@ Most AI video workflows give you disconnected clips, shifting rooms, cut-off sen
 | Wrong speaker saying another line | **Speaker-only lock** keeps only the active speaker visible from frame 1 to end |
 | Dialogue cut off mid-sentence | `split_dialogue.py` splits turns over 16 words into shot-safe `<= 8s` clips |
 | Default polite AI smiles | Explicit mood direction (`NO smiling`) + exact quoted speech for native lip-sync |
-| Hard pops & rounded borders | `assemble_scene.py` crops thin borders, adds `0.30s` dissolves, and normalizes to `-16 LUFS` |
+| Hard pops & rounded borders | `assemble_scene.py` auto-probes clip durations, detects and crops dark rounded borders, adds `0.30s` dissolves, and normalizes to `-16 LUFS` |
 
 ---
 
@@ -122,14 +122,17 @@ python scripts/check_setup.py
 # Score hook, pacing, conflict, clarity & ending pull (0-100)
 python scripts/virality_finder.py dialogue.txt
 
-# Split long lines into <= 8s shot-safe chunks
-python scripts/split_dialogue.py dialogue.txt --max-words 16
+# Split long lines into <= 8s shot-safe chunks (+ optional JSON manifest)
+python scripts/split_dialogue.py dialogue.txt --max-words 16 --json scene.json
 
-# Extract start / mid / end QC and handoff frames
-python scripts/extract_handoff.py shots/s1.mp4 --out qc/s1
+# Extract start / mid / end QC frames + side-by-side contact_sheet.png
+python scripts/extract_handoff.py shots/s1.mp4 --out qc/s1 --sheet
 
-# Assemble master MP4 (border crop, 0.30s xfade + acrossfade, title card, -16 LUFS)
-python scripts/assemble_scene.py shots/ -o master.mp4 --kicker "STUDIO · EP 1" --title "SCENE ONE"
+# Assemble master MP4 (auto-probed durations, auto border crop, 0.30s xfade, title card, -16 LUFS)
+python scripts/assemble_scene.py shots/ -o master.mp4 --auto-crop-border --kicker "STUDIO · EP 1" --title "SCENE ONE"
+
+# Or assemble directly from a reproducible JSON scene manifest
+python scripts/assemble_scene.py shots/ --manifest scene.json -o master.mp4
 ```
 
 ---
