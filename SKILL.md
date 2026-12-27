@@ -3,9 +3,9 @@ name: velmo
 description: Produces continuous, drama-grade multi-shot AI video scenes with locked characters, locations, 180-degree screen axis, visual storyboards, 3-ref shot chaining, zero cut-off dialogue, smooth xfade/acrossfade assembly, and mandatory frame QC. Works with Google Flow (via flow-connector-cli) or any AI video generator.
 ---
 
-# velmo — Continuous Multi-Shot AI Drama Workflow
+# velmo: Continuous Multi-Shot AI Drama Workflow
 
-Use this skill whenever the user wants a **real, continuous narrative video scene or series episode** — never a slideshow, never disconnected montage clips, never robotic TTS lectures.
+Use this skill whenever the user wants a **real, continuous narrative video scene or series episode**: never a slideshow, never disconnected montage clips, never robotic TTS lectures.
 
 ## Core Rules (Never Break These)
 
@@ -23,7 +23,7 @@ Use this skill whenever the user wants a **real, continuous narrative video scen
    - Run `python scripts/virality_finder.py` on the approved script to check hook strength, pacing, friction, clarity, and ending pull (fix any weak beats before spending video credits).
    - Run `python scripts/split_dialogue.py` on the approved script. Any line longer than ~16 words MUST be split across two consecutive clips before generation.
    - Put **exact word-for-word dialogue inside quotes** in the prompt for native lip-sync.
-   - Always specify mood explicitly (`serious, tired, worried expression, NO smiling`) so models don't drift into polite smiles.
+   - Always specify mood explicitly (`serious, tired, worried expression, NO smiling`) so models do not drift into polite smiles.
    - Always end prompts with: `no background music, no subtitles`.
 6. **Mandatory Visual QC Before Claiming Done:**
    - After every clip, run `python scripts/extract_handoff.py <clip.mp4> --out qc/<shot>` and **inspect the extracted PNGs** for: logo spelling, face/wardrobe match, speaker identity, unwanted borders, and expression.
